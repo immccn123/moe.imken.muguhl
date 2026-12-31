@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cover_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <moe.imken.muguhl.views.CoverOverlayView
+        android:id="@+id/cover_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <HorizontalScrollView
+        android:id="@+id/cover_inline_bar_scroll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="4dp"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/cover_inline_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_quick_ctrl_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="3dp"
+            android:paddingVertical="2dp">
+
+            <ImageView
+                android:id="@+id/btn_inline_alpha_down"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_quick_ctrl_btn_inactive"
+                android:contentDescription="@string/quick_action_alpha_down"
+                android:padding="5dp"
+                android:src="@drawable/ic_remove_24"
+                android:tint="@android:color/white" />
+
+            <TextView
+                android:id="@+id/tv_inline_alpha"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="90%"
+                android:textColor="@android:color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btn_inline_alpha_up"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_quick_ctrl_btn_inactive"
+                android:contentDescription="@string/quick_action_alpha_up"
+                android:padding="5dp"
+                android:src="@drawable/ic_add_white_24"
+                android:tint="@android:color/white" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="18dp"
+                android:layout_marginHorizontal="4dp"
+                android:background="#40FFFFFF" />
+
+            <ImageView
+                android:id="@+id/btn_inline_hide"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_quick_ctrl_btn_inactive"
+                android:contentDescription="@string/quick_action_hide"
+                android:padding="5dp"
+                android:src="@drawable/ic_visibility_off_24"
+                android:tint="@android:color/white" />
+
+            <ImageView
+                android:id="@+id/btn_inline_lock_pos"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_quick_ctrl_btn_inactive"
+                android:contentDescription="@string/lock_position"
+                android:padding="5dp"
+                android:src="@drawable/baseline_gps_fixed_24"
+                android:tint="@android:color/white" />
+
+            <ImageView
+                android:id="@+id/btn_inline_lock_size"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:background="@drawable/bg_quick_ctrl_btn_inactive"
+                android:contentDescription="@string/lock_size"
+                android:padding="5dp"
+                android:src="@drawable/baseline_crop_free_24"
+                android:tint="@android:color/white" />
+
+            <ImageView
+                android:id="@+id/btn_inline_lock_all"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_quick_ctrl_btn_active"
+                android:contentDescription="@string/quick_action_lock"
+                android:padding="5dp"
+                android:src="@drawable/ic_lock_24"
+                android:tint="#111111" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Shown centered on the cover itself when fully locked -->
+    <ImageView
+        android:id="@+id/btn_inline_unlock"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_quick_ctrl_pill"
+        android:contentDescription="@string/quick_action_unlock"
+        android:padding="6dp"
+        android:src="@drawable/ic_lock_24"
+        android:tint="@android:color/white"
+        android:visibility="gone" />
+</FrameLayout>

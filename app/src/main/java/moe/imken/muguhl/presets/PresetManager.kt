@@ -1,18 +1,22 @@
 package moe.imken.muguhl.presets
 
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getStringOrNull
+import moe.imken.muguhl.R
 
-class PresetManager(context: Context) {
+class PresetManager(private val context: Context) {
 
     private val contentResolver = context.contentResolver
 
+    private val presetsUri: Uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
+    private val kvUri: Uri = Uri.parse("content://${PresetContract.AUTHORITY}/kv_config")
+
     fun getAllPresets(): List<Preset> {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
-        val cursor = contentResolver.query(uri, null, null, null, null)
+        val cursor = contentResolver.query(presetsUri, null, null, null, null)
         val presets = mutableListOf<Preset>()
 
         cursor?.use {
@@ -37,10 +41,9 @@ class PresetManager(context: Context) {
     }
 
     fun getPresetById(presetId: Int): Preset? {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         val selection = "${PresetContract.PresetEntry.COLUMN_ID} = ?"
         val selectionArgs = arrayOf(presetId.toString())
-        val cursor = contentResolver.query(uri, null, selection, selectionArgs, null)
+        val cursor = contentResolver.query(presetsUri, null, selection, selectionArgs, null)
 
         cursor?.use {
             if (it.moveToFirst()) {
@@ -64,27 +67,30 @@ class PresetManager(context: Context) {
     }
 
     fun getCurrentPresetId(): Int {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/kv_config")
-        val selection = "${PresetContract.KvEntry.COLUMN_KEY} = ?"
-        val selectionArgs = arrayOf(SettingsItem.CURRENT_PRESET)
-        val cursor = contentResolver.query(uri, null, selection, selectionArgs, null)
+        return getSetting(SettingsItem.CURRENT_PRESET, "1").toIntOrNull() ?: 1
+    }
 
-        cursor!!.use {
-            it.moveToFirst()
-            return it.getStringOrNull(it.getColumnIndex(PresetContract.KvEntry.COLUMN_VALUE))!!
-                .toInt()
-        }
-    }
-    
     fun getCurrentPreset(): Preset {
-        return getPresetById(getCurrentPresetId())!!
+        val current = getPresetById(getCurrentPresetId())
+        if (current != null) return current
+
+        val all = getAllPresets()
+        if (all.isNotEmpty()) {
+            switchPreset(all.first().id)
+            return all.first()
+        }
+
+        val fallbackName = context.getString(R.string.default_preset_name)
+        val createdUri = createDefaultPreset(fallbackName)
+        val createdId = createdUri?.let { ContentUris.parseId(it).toInt() } ?: 1
+        switchPreset(createdId)
+        return getPresetById(createdId)!!
     }
-    
+
     fun getPresetByName(presetName: String): Preset? {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         val selection = "${PresetContract.PresetEntry.COLUMN_NAME} = ?"
         val selectionArgs = arrayOf(presetName)
-        val cursor = contentResolver.query(uri, null, selection, selectionArgs, null)
+        val cursor = contentResolver.query(presetsUri, null, selection, selectionArgs, null)
 
         cursor?.use {
             if (it.moveToFirst()) {
@@ -108,7 +114,6 @@ class PresetManager(context: Context) {
     }
 
     fun createPreset(preset: Preset): Uri? {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         val values = ContentValues().apply {
             put(PresetContract.PresetEntry.COLUMN_NAME, preset.name)
             put(PresetContract.PresetEntry.COLUMN_X, preset.x)
@@ -117,11 +122,24 @@ class PresetManager(context: Context) {
             put(PresetContract.PresetEntry.COLUMN_HEIGHT, preset.height)
             put(PresetContract.PresetEntry.COLUMN_COLOR, preset.color)
         }
-        return contentResolver.insert(uri, values)
+        return contentResolver.insert(presetsUri, values)
     }
-    
+
+    fun createDefaultPreset(name: String): Uri? {
+        return createPreset(
+            Preset(
+                id = -1,
+                name = name,
+                x = PresetContentProvider.DEFAULT_PRESET_X,
+                y = PresetContentProvider.DEFAULT_PRESET_Y,
+                width = PresetContentProvider.DEFAULT_PRESET_WIDTH,
+                height = PresetContentProvider.DEFAULT_PRESET_HEIGHT,
+                color = PresetContentProvider.DEFAULT_PRESET_COLOR
+            )
+        )
+    }
+
     fun updatePreset(preset: Preset): Int {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         val values = ContentValues().apply {
             put(PresetContract.PresetEntry.COLUMN_NAME, preset.name)
             put(PresetContract.PresetEntry.COLUMN_X, preset.x)
@@ -132,43 +150,71 @@ class PresetManager(context: Context) {
         }
         val where = "${PresetContract.PresetEntry.COLUMN_ID} = ?"
         val selectionArgs = arrayOf(preset.id.toString())
-        return contentResolver.update(uri, values, where, selectionArgs)
+        return contentResolver.update(presetsUri, values, where, selectionArgs)
     }
 
     fun removePreset(presetId: Int): Int {
-        val allPresetUri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         var firstId: Int? = null
 
         contentResolver.query(
-            allPresetUri,
+            presetsUri,
             null,
             "${PresetContract.PresetEntry.COLUMN_ID} != ?",
             arrayOf(presetId.toString()),
             null
-        ).use {
-            if (it?.count == 0) {
+        )?.use {
+            if (it.count == 0) {
                 return 0
             }
-            if (it?.moveToFirst() == true) {
-                firstId = it.getIntOrNull(it.getColumnIndex(PresetContract.PresetEntry.COLUMN_ID))!!
+            if (it.moveToFirst()) {
+                firstId = it.getIntOrNull(it.getColumnIndex(PresetContract.PresetEntry.COLUMN_ID))
             }
         }
 
-        if (presetId == getCurrentPresetId() && firstId !== null) switchPreset(firstId!!)
+        if (presetId == getCurrentPresetId() && firstId != null) {
+            switchPreset(firstId!!)
+        }
 
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/presets")
         val where = "${PresetContract.PresetEntry.COLUMN_ID} = ?"
         val selectionArgs = arrayOf(presetId.toString())
-        return contentResolver.delete(uri, where, selectionArgs)
+        return contentResolver.delete(presetsUri, where, selectionArgs)
     }
 
-    fun switchPreset(presetId: Int): Int {
-        val uri = Uri.parse("content://${PresetContract.AUTHORITY}/kv_config")
-        val where = "${PresetContract.KvEntry.COLUMN_KEY} = ?"
-        val selectionArgs = arrayOf(SettingsItem.CURRENT_PRESET)
-        val values = ContentValues().apply {
-            put(PresetContract.KvEntry.COLUMN_VALUE, presetId.toString())
+    fun switchPreset(presetId: Int) {
+        setSetting(SettingsItem.CURRENT_PRESET, presetId.toString())
+    }
+
+    fun getSetting(key: String, defaultValue: String): String {
+        val selection = "${PresetContract.KvEntry.COLUMN_KEY} = ?"
+        val selectionArgs = arrayOf(key)
+        val cursor = contentResolver.query(kvUri, null, selection, selectionArgs, null)
+
+        cursor?.use {
+            if (it.moveToFirst()) {
+                return it.getStringOrNull(it.getColumnIndex(PresetContract.KvEntry.COLUMN_VALUE))
+                    ?: defaultValue
+            }
         }
-        return contentResolver.update(uri, values, where, selectionArgs)
+        return defaultValue
+    }
+
+    fun setSetting(key: String, value: String) {
+        val values = ContentValues().apply {
+            put(PresetContract.KvEntry.COLUMN_KEY, key)
+            put(PresetContract.KvEntry.COLUMN_VALUE, value)
+        }
+        contentResolver.insert(kvUri, values)
+    }
+
+    fun isPosLocked(): Boolean = getSetting(SettingsItem.POS_LOCKED, "0") == "1"
+
+    fun setPosLocked(locked: Boolean) {
+        setSetting(SettingsItem.POS_LOCKED, if (locked) "1" else "0")
+    }
+
+    fun isSizeLocked(): Boolean = getSetting(SettingsItem.SIZE_LOCKED, "0") == "1"
+
+    fun setSizeLocked(locked: Boolean) {
+        setSetting(SettingsItem.SIZE_LOCKED, if (locked) "1" else "0")
     }
 }

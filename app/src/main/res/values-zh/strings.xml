@@ -2,30 +2,74 @@
 <resources>
     <string name="app_name">音游上隐条</string>
     <string name="action_settings">设置</string>
-    <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">音游上隐条</string>
-    <string name="next">下一个</string>
-    <string name="previous">上一个</string>
-
-    <string name="lorem_ipsum">qwq</string>
-    <string name="title_activity_settings">SettingsActivity</string>
-
-    <!-- Preference Titles -->
-    <string name="messages_header">Messages</string>
-    <string name="sync_header">Sync</string>
-
-    <!-- Messages Preferences -->
-    <string name="signature_title">Your signature</string>
-    <string name="reply_title">Default reply action</string>
-
-    <!-- Sync Preferences -->
-    <string name="sync_title">Sync email periodically</string>
-    <string name="attachment_title">Download incoming attachments</string>
-    <string name="attachment_summary_on">Automatically download attachments for incoming emails</string>
-    <string name="attachment_summary_off">Only download attachments when manually requested</string>
-    <string name="on_off_cover">开/关</string>
     <string name="action_about">关于</string>
+
+    <string name="first_fragment_label">音游上隐条</string>
+
+    <string name="current_preset_hint">当前预设</string>
+    <string name="switch_preset_title">切换预设</string>
+    <string name="create_preset">新建预设</string>
+    <string name="preset_name_hint">预设名称</string>
+    <string name="copy_from_current_preset">从当前预设复制</string>
+    <string name="rename_preset_title">重命名预设</string>
+    <string name="delete_preset_title">确定要删除吗？</string>
+    <string name="delete_preset_message">如果删除了就再也回不来了。</string>
+    <string name="cannot_delete_last_preset">至少需要保留一个预设。</string>
     <string name="default_preset_name">默认预设</string>
+    <string name="preset_default_numbered">预设 %1$d</string>
+
+    <string name="lock_position">锁定位置</string>
+    <string name="lock_size">锁定大小</string>
+    <string name="floating_quick_ctrl">快捷悬浮球</string>
+    <string name="floating_ctrl_desc">快捷悬浮控制按钮</string>
+
+    <string name="cover_color_title">遮罩颜色与透明度</string>
+    <string name="cover_color_summary">%1$s · 不透明度 %2$d%%</string>
+    <string name="color_picker_title">设置遮罩颜色</string>
+    <string name="color_hex_hint">色值 (AARRGGBB)</string>
+    <string name="color_swatches_label">常用色板</string>
+    <string name="color_channel_alpha">不透明</string>
+    <string name="color_channel_red">红 (R)</string>
+    <string name="color_channel_green">绿 (G)</string>
+    <string name="color_channel_blue">蓝 (B)</string>
+
+    <string name="start_cover">开启悬浮窗</string>
+    <string name="stop_cover">关闭悬浮窗</string>
+    <string name="quick_controls_title">快捷控制</string>
+    <string name="quick_controls_tip">未锁定时直接在条子本身调节透明度、隐藏或锁定（单击条子空白处可收起/展开按钮条）。锁定后禁止拖动与缩放，仅在条子正中央保留解锁按钮：单击直接解锁，长按直接隐藏；隐藏后单击原中央按钮即可重新显示。</string>
+
+    <string name="quick_action_show">显示</string>
+    <string name="quick_action_hide">隐藏</string>
+    <string name="quick_action_lock">锁定</string>
+    <string name="quick_action_unlock">解锁</string>
+    <string name="quick_action_pos">位置</string>
+    <string name="quick_action_size">大小</string>
+    <string name="quick_action_stop">关闭</string>
+    <string name="quick_action_alpha_down">降低透明度</string>
+    <string name="quick_action_alpha_up">提升透明度</string>
+    <string name="quick_action_alpha_short">透明</string>
+    <string name="toast_locked_hint">已全锁并开启触摸穿透，可在通知栏或快捷磁贴解锁</string>
+    <string name="toast_hidden_hint">已隐藏上隐条，可在通知栏或快捷磁贴重新显示</string>
+
+    <string name="status_cover_visible">遮罩已显示</string>
+    <string name="status_cover_hidden">遮罩已隐藏</string>
+    <string name="status_locked_all">已全锁</string>
+    <string name="status_locked_pos">已锁位置</string>
+    <string name="status_locked_size">已锁大小</string>
+    <string name="status_unlocked">可自由调整</string>
+
+    <string name="notification_channel_name">上隐条控制</string>
+    <string name="notification_channel_desc">保持上隐条悬浮窗后台运行，并提供通知栏快捷开关与锁定控制。</string>
+    <string name="notification_title">音游上隐条 · %1$s</string>
+
+    <string name="tile_cover_toggle">上隐条开关</string>
+    <string name="tile_cover_lock">上隐条锁定</string>
+
+    <string name="confirm">确认</string>
+    <string name="cancel">取消</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+
     <string name="copyright">版权所有 © Imken；在 AGPL 版本 3 下授权。</string>
     <string name="permission_required">需要权限</string>
     <string name="permission_required_desc">本 App 必须开启「在其他应用之上显示」权限才能正常使用。请前往设置开启该权限，以继续使用本应用。</string>

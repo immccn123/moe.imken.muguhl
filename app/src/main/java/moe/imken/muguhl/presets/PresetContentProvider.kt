@@ -25,15 +25,14 @@ class PresetContentProvider : ContentProvider() {
                             PresetContract.PresetEntry.COLUMN_NAME,
                             context!!.getString(R.string.default_preset_name)
                         )
-                        put(PresetContract.PresetEntry.COLUMN_X, 0)
-                        put(PresetContract.PresetEntry.COLUMN_Y, 0)
-                        put(PresetContract.PresetEntry.COLUMN_WIDTH, 400)
-                        put(PresetContract.PresetEntry.COLUMN_HEIGHT, 200)
-                        put(PresetContract.PresetEntry.COLUMN_COLOR, Color.GRAY)
+                        put(PresetContract.PresetEntry.COLUMN_X, DEFAULT_PRESET_X)
+                        put(PresetContract.PresetEntry.COLUMN_Y, DEFAULT_PRESET_Y)
+                        put(PresetContract.PresetEntry.COLUMN_WIDTH, DEFAULT_PRESET_WIDTH)
+                        put(PresetContract.PresetEntry.COLUMN_HEIGHT, DEFAULT_PRESET_HEIGHT)
+                        put(PresetContract.PresetEntry.COLUMN_COLOR, DEFAULT_PRESET_COLOR)
                     }
                     db.insert(PresetContract.PresetEntry.TABLE_NAME, null, defaultValues)
                 }
-                cursor.close()
             }
 
         val addDefaultKV = { key: String, value: String ->
@@ -52,7 +51,6 @@ class PresetContentProvider : ContentProvider() {
                         put(PresetContract.KvEntry.COLUMN_VALUE, value)
                     })
                 }
-                it.close()
             }
         }
 
@@ -119,7 +117,7 @@ class PresetContentProvider : ContentProvider() {
         uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?
     ): Int {
         val db = dbHelper.writableDatabase
-        return when (uriMatcher.match(uri)) {
+        val count = when (uriMatcher.match(uri)) {
             PRESETS -> db.update(
                 PresetContract.PresetEntry.TABLE_NAME, values, selection, selectionArgs
             )
@@ -130,11 +128,15 @@ class PresetContentProvider : ContentProvider() {
 
             else -> throw IllegalArgumentException("Unknown URI: $uri")
         }
+        if (count > 0) {
+            context?.contentResolver?.notifyChange(uri, null)
+        }
+        return count
     }
 
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int {
         val db = dbHelper.writableDatabase
-        return when (uriMatcher.match(uri)) {
+        val count = when (uriMatcher.match(uri)) {
             PRESETS -> db.delete(PresetContract.PresetEntry.TABLE_NAME, selection, selectionArgs)
             KV_CONFIG -> db.delete(
                 PresetContract.KvEntry.TABLE_NAME, selection, selectionArgs
@@ -142,12 +144,16 @@ class PresetContentProvider : ContentProvider() {
 
             else -> throw IllegalArgumentException("Unknown URI: $uri")
         }
+        if (count > 0) {
+            context?.contentResolver?.notifyChange(uri, null)
+        }
+        return count
     }
 
     override fun getType(uri: Uri): String {
         return when (uriMatcher.match(uri)) {
             PRESETS -> "vnd.android.cursor.dir/${PresetContract.AUTHORITY}.${PresetContract.PresetEntry.TABLE_NAME}"
-            KV_CONFIG -> "vnd.android.cursor.item/${PresetContract.AUTHORITY}.${PresetContract.KvEntry.TABLE_NAME}"
+            KV_CONFIG -> "vnd.android.cursor.item/${PresetContract.AUTHORITY}.${PresetContract.PresetEntry.TABLE_NAME}"
             else -> throw IllegalArgumentException("Unknown URI: $uri")
         }
     }
@@ -155,6 +161,12 @@ class PresetContentProvider : ContentProvider() {
     companion object {
         const val PRESETS = 1
         const val KV_CONFIG = 2
+
+        const val DEFAULT_PRESET_X = 0
+        const val DEFAULT_PRESET_Y = 0
+        const val DEFAULT_PRESET_WIDTH = 600
+        const val DEFAULT_PRESET_HEIGHT = 240
+        val DEFAULT_PRESET_COLOR = Color.argb(230, 18, 18, 18)
 
         val uriMatcher = UriMatcher(UriMatcher.NO_MATCH).apply {
             addURI(PresetContract.AUTHORITY, "presets", PRESETS)

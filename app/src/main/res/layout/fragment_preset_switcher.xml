@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -13,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android:text="切换预设"
+        android:text="@string/switch_preset_title"
         android:textAppearance="?android:attr/textAppearanceLarge" />
 
     <androidx.core.widget.NestedScrollView
@@ -30,8 +28,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-            <!-- <include layout="@layout/list_item_preset" />-->
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/create_preset_button"
@@ -50,14 +46,13 @@
                     android:src="@drawable/baseline_add_24"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.0" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
-                    android:text="新建预设"
+                    android:text="@string/create_preset"
                     android:textAppearance="?attr/textAppearanceListItem"
                     android:textColor="?attr/colorOnSurface"
                     app:layout_constraintBottom_toBottomOf="parent"
