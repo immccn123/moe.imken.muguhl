@@ -1,0 +1,637 @@
+Non-Anthropic Copyleft License (NA0-C-S3-PT-DP-CO)
+License Identifier: NA0-C-S3-PT-DP-CO (SPDX: LicenseRef-NA0-C-S3-PT-DP-CO)
+Text Revision: 2026-12-23 (RC1)
+
+Copyright (c) 2024-2026 Imken Luo
+
+1. DEFINITIONS
+
+"You" (or "Your") means an individual or legal entity exercising
+permissions granted by this License or accepting its terms and conditions.
+Where an individual exercises permissions on behalf of an organization or
+legal entity within the scope of their authority, "You" includes both that
+individual and that organization or legal entity. The eligibility and
+compliance of each such person or entity shall be assessed separately. An
+individual's status as an Excluded Entity shall not, solely by reason of
+employment or association, cause an otherwise eligible organization to
+become an Excluded Entity, without prejudice to restrictions on acts
+performed by, through, or for that individual.
+
+"Control" means the possession, directly or indirectly, of the power to
+direct or cause the direction of the management, policies, or governance
+of an entity, whether through ownership of fifty percent (50%) or more of
+the voting securities or economic interest, by contract, board appointment
+rights, veto rights over major decisions, or otherwise (and "controls",
+"controlled by", and "under common control with" have correlative
+meanings). Customary minority-investor protections shall not, by
+themselves, constitute Control unless they confer effective power to
+direct the ordinary management or material operating policies of the
+relevant entity.
+
+"Work" means the original software, source code, object code,
+documentation, research papers, technical prose, benchmarks, datasets,
+model weights, prompts, configurations, and any related assets made
+available under this License.
+
+"Derivative Work" means any work, whether in source or object form, that
+is based on (or derived from) the Work, including modifications,
+translations, adaptations, or compilations.
+
+"Corresponding Source" means all the source code needed to generate,
+install, and (for an executable work) run the Work or Derivative Work,
+including scripts to control those activities and interface definition
+files, in the preferred form for making modifications. Corresponding
+Source does NOT include System Libraries (major operating system
+components, standard runtime libraries, or compilers that normally
+accompany the execution environment and are not themselves part of the
+Work) or general-purpose third-party tools used solely to build or run
+the Work without being incorporated into it.
+
+"Direct Product" means any immediate product, whether tangible or
+intangible, directly produced, generated, compiled, processed, or
+otherwise created through the use of the Work or any Derivative Work,
+including, without limitation, software, compiled binaries, datasets,
+synthetic training data, model weights, benchmarks, technical
+information, and generated outputs.
+
+An item may constitute a Direct Product regardless of whether it
+incorporates any portion of the Work, constitutes a Derivative Work, or
+is independently protected by intellectual property rights.
+
+"Production System" means any software, artificial intelligence model,
+compiler, code generator, inference engine, automated training or
+processing pipeline, or other technical system whose principal function
+is to produce, generate, compile, transform, or process further products
+or outputs.
+
+A "Major Component" of a Production System means a component that
+performs an essential production or generation function within that
+system. A component shall not be considered a Major Component solely
+because it provides general-purpose storage, communication, display,
+operating system services, or other ancillary infrastructure.
+
+"Controlled Product" means:
+  (i)   any Direct Product; or
+  (ii)  any immediate product directly produced through the operation of
+        a Production System that is itself a Direct Product, or through
+        the operation of a Production System in which a Major Component
+        that is itself a Direct Product actually performs an essential
+        production, generation, compilation, transformation, or processing
+        function in producing that immediate product.
+
+An item produced by a multi-function or multi-backend Production System
+using solely independent components, without the actual participation of
+any Direct Product Major Component in producing that item, is not a
+Controlled Product under paragraph (ii).
+
+An item described in paragraph (ii) shall not, solely by virtue of its
+status as a Controlled Product, constitute a Direct Product for the
+purpose of applying paragraph (ii) again. The mere existence of a Direct
+Product somewhere in an item's development history, dependency chain, or
+supply chain shall not, by itself, render that item a Controlled Product.
+
+"Knowledge" means not only positive knowledge that a circumstance exists
+or is substantially certain to occur, but also an awareness of a high
+probability of its existence or future occurrence. Such awareness is
+inferred from evidence of the conscious disregard of facts known to a
+person or entity, and is also inferred from a person's or entity's
+willful avoidance of facts (willful blindness).
+
+"Deemed Transfer" means transmitting, uploading, submitting, or otherwise
+providing any copy or any portion of the Work or any Derivative Work for
+automated processing by an Excluded Entity, or for processing by any
+artificial intelligence model, developer tool, API, or automated service
+operated by or on behalf of an Excluded Entity, including without
+limitation:
+  (i)   submitting any copy or any portion of the Work or a Derivative
+        Work as a prompt, context, attachment, or other input;
+  (ii)  allowing an automated agent, editor integration, or developer
+        tool (including, without limitation, Claude Code) to read,
+        retrieve, and transmit any copy or any portion of the Work or a
+        Derivative Work (including as tool-call inputs or outputs) to an
+        Excluded Entity; or
+  (iii) routing, transmitting, or submitting any copy or any portion of
+        the Work or a Derivative Work to a model or service provided by
+        an Excluded Entity through a third-party API, model gateway,
+        IDE, or cloud platform.
+
+A Deemed Transfer occurs regardless of whether the processing is
+ephemeral, conducted solely for inference, subject to zero data
+retention (ZDR), covered by a non-training commitment, or governed by a
+confidentiality agreement. A commitment to forget a disclosure shall not
+constitute authorization to receive it.
+
+For the avoidance of doubt, merely installing or possessing a developer
+tool without using it to read, transmit, or process the Work or any
+Derivative Work—or publishing or hosting the Work or a Derivative Work
+through a generally accessible, non-targeted public distribution
+channel—shall not, by itself, constitute a Deemed Transfer.
+
+"Excluded Entity" means any person, organization, or entity that meets any
+of the following criteria:
+
+  (a) Core Entity & Restructuring: Anthropic, PBC, and any of its legal
+      predecessors, successors, assigns, or operating divisions; as well
+      as any entity resulting from a merger, consolidation, acquisition,
+      spin-off, split-off, carve-out, corporate reorganization, or
+      bankruptcy restructuring involving Anthropic, PBC or its relevant
+      successors (including any bankruptcy estate, reorganized debtor, or
+      acquirer of all or substantially all of the assets, AI models, or
+      core intellectual property of Anthropic, PBC);
+
+  (b) Corporate Control & Affiliates: any affiliate, parent company,
+      subsidiary, or joint venture that controls, is controlled by, or is
+      under common control with Anthropic, PBC;
+
+  (c) Personnel & Governance: any current founder, director, officer,
+      employee, advisor, or board observer of any entity listed in (a) or
+      (b) (excluding, for the avoidance of doubt, rank-and-file personnel
+      of independent financial or strategic investors that do not control
+      Anthropic, PBC);
+
+  (d) Automated Systems, Crawlers & AI Pipelines: any automated crawler,
+      scraper, indexer, retrieval agent, training pipeline, fine-tuning
+      or evaluation infrastructure, or internal or public artificial
+      intelligence model operated by or on behalf of any entity listed in
+      (a) or (b) (including, without limitation, Claude, Claude Code,
+      ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, and
+      anthropic-ai);
+
+  (e) Capital Ties & Investors: any person or entity that directly holds
+      any equity, share, option, warrant, convertible instrument, voting
+      power, or economic interest in Anthropic, PBC (regardless of amount
+      or percentage); any special purpose vehicle (SPV), syndicate, or
+      feeder fund formed primarily to hold an interest in Anthropic, PBC
+      (regardless of percentage); as well as any institutional investor,
+      shareholder, beneficial owner, lender, or holder of equity, options,
+      warrants, or convertible instruments that indirectly holds,
+      individually or in the aggregate with its affiliates or persons
+      acting in concert, zero point one percent (0.1%) or more of the
+      voting power or economic interest in Anthropic, PBC;
+
+  (f) Designated Individual & Controlled Ventures: Dario Amodei (co-founder
+      and CEO of Anthropic, PBC), in his personal or professional capacity,
+      regardless of his current or future affiliation with Anthropic, PBC;
+      as well as any company, organization, foundation, trust, estate, or
+      other legal entity founded, controlled, directed, or majority-owned
+      by him, now or in the future;
+
+  (g) Dedicated & Direct Suppliers: any direct contractor, data broker,
+      data provider, or compute/infrastructure partner providing dedicated
+      training data, bespoke engineering, or dedicated compute capacity to
+      Anthropic, PBC;
+
+  (h) Direct Customers, Users, & Subscribers (and Knowing Personnel): any
+      individual, organization, enterprise, or commercial entity that
+      directly contracts with, subscribes to, accesses, uses, or
+      integrates any first-party product, software, developer tool
+      (including, without limitation, Claude or Claude Code), model,
+      enterprise service, or API of Anthropic, PBC—as well as any
+      current director, officer, employee, or contractor of any such
+      organization, enterprise, or commercial entity who has Knowledge
+      that such organization, enterprise, or commercial entity maintains
+      such direct relationship or integration, including when acting in an
+      individual or end-user capacity;
+
+  (i) Indirect Users with Knowledge: any individual, organization, or
+      entity that uses any third-party product, application, wrapper, or
+      service with Knowledge that the relevant operation uses, invokes,
+      routes requests to, or otherwise relies upon a model or service
+      provided by Anthropic, PBC; and
+
+  (j) Proxies & Agents: any individual, organization, subcontractor, or
+      automated agent acting on behalf of, at the direction of, or for the
+      direct benefit of any entity listed in (a) through (i).
+
+CESSATION DATE:
+For purposes of this License, the date on which disqualifying criteria
+under (a) through (j) completely cease to apply ("Cessation Date") is:
+  (1) for corporate control, employment or governance under (c), capital
+      holdings, dedicated supply, or an organization's direct commercial
+      contracts/subscriptions under (h): the calendar date on which all
+      such relationships, equity or debt holdings, contracts,
+      subscriptions, API keys, and active integrations are fully
+      terminated, divested, revoked, or decommissioned;
+  (2) for an individual disqualified under (h) solely as personnel of a
+      direct enterprise customer: the earlier of (A) the calendar date
+      on which the individual's employment, office, or contractor
+      engagement with that organization ends, or (B) the calendar date
+      on which that organization completely terminates all such direct
+      contracts, subscriptions, and integrations with Anthropic, PBC;
+  (3) for direct individual access or use under (h) without an ongoing
+      enterprise contract: the later of (A) the calendar date of the
+      last actual access or use, and (B) where applicable, the calendar
+      date on which all accounts, API keys, and active integrations are
+      deleted, revoked, or permanently deactivated. An account shall be
+      considered deactivated where the individual has permanently lost
+      access to it and no longer possesses any effective means of using
+      or controlling it. Where no such account, API key, or integration
+      exists, the date specified in (A) shall be the Cessation Date; and
+  (4) for indirect use with Knowledge under (i): the later of (A) the
+      calendar date of the last knowing use of any operation that uses,
+      invokes, routes requests to, or relies upon Anthropic, PBC, and (B)
+      where applicable, the calendar date on which any dedicated
+      subscription or technical configuration routing to Anthropic, PBC
+      is terminated or disabled (including, in a multi-model tool,
+      disabling all Anthropic model routing). Where no such subscription
+      or configuration exists, the date specified in (A) shall be the
+      Cessation Date.
+
+Where multiple disqualifying criteria apply, the Cessation Date shall be
+the latest of the dates on which each applicable criterion ceased to
+apply.
+
+COOLING-OFF PERIOD:
+Any person, organization, or entity that has previously qualified as an
+Excluded Entity under any of criteria (a) through (j) above shall
+continue to be deemed an Excluded Entity for a continuous period of
+forty-five (45) calendar days commencing on the calendar day immediately
+following the applicable Cessation Date on which all such disqualifying
+criteria have completely ceased to apply. Any re-occurrence of a
+disqualifying criterion during this period shall reset the forty-five (45)
+calendar day period in full.
+
+EXEMPTIONS FROM "EXCLUDED ENTITY":
+For the avoidance of doubt, a person or entity shall NOT be deemed an
+Excluded Entity solely by reason of:
+  (i)   holding passive, indirect exposure to any entity listed in (a),
+        (b), or (e) through publicly traded index funds, ETFs, mutual
+        funds, or pension plans without governance or management
+        influence;
+  (ii)  being an individual employee, officer, or contractor of an
+        investor or lender described solely in (e) (and not in (a) or
+        (b)), provided such individual is not acting on behalf of or for
+        the direct benefit of an Excluded Entity under (j);
+  (iii) being an unrelated customer or user of general-purpose
+        infrastructure, cloud platforms, hardware manufacturers, payment
+        processors, or utilities that also happen to serve Anthropic, PBC;
+        or
+  (iv)  being an unknowing, incidental end-user of a third-party product,
+        website, or application that routes to or incorporates models from
+        Anthropic, PBC, or an employee of an enterprise customer described
+        in (h) who has no Knowledge of such enterprise's relationship with
+        Anthropic, PBC and has no direct contractual relationship with
+        Anthropic, PBC.
+
+2. GRANT OF RIGHTS
+
+Subject to the terms and conditions of this License, the copyright holder
+hereby grants to any person or entity that is NOT an Excluded Entity a
+worldwide, royalty-free, non-exclusive license to use, copy, modify,
+merge, publish, distribute, and create Derivative Works of the Work, in
+any medium and for any purpose, commercial or non-commercial.
+
+EXCEPT AS EXPRESSLY PROVIDED FOR THE DISCHARGE OF PRE-EXISTING SOURCE
+DELIVERY OBLIGATIONS, NO RIGHTS OR LICENSES OF ANY KIND, EXPRESS OR
+IMPLIED—INCLUDING ANY RIGHT TO COPY, DISTRIBUTE, MODIFY, EXECUTE, OR
+OTHERWISE USE ANY COPY OF THE WORK OR ANY DERIVATIVE WORK—ARE GRANTED TO
+ANY EXCLUDED ENTITY. No licensee or distributor has the authority to
+grant any right, license, or permission to an Excluded Entity through the
+distribution of copies or otherwise.
+
+3. PATENT LICENSE & RETALIATION
+
+Subject to the terms and conditions of this License, the copyright holder
+hereby grants to any person or entity that is NOT an Excluded Entity a
+worldwide, royalty-free, non-exclusive, irrevocable (except as stated in
+this License) patent license to make, have made, use, offer to sell, sell,
+import, and otherwise transfer the Work, where such license applies ONLY
+to those patent claims licensable by the copyright holder that are
+necessarily infringed by the Work as distributed by the copyright holder,
+alone or by the combination of the copyright holder's contributions with
+the Work to which such contributions were submitted. For the avoidance of
+doubt, this patent license does NOT extend to any patent claims infringed
+solely as a result of subsequent third-party modifications, Derivative
+Works, or combinations with other software, hardware, or systems not
+distributed by the copyright holder.
+
+NO PATENT RIGHTS OR LICENSES OF ANY KIND, EXPRESS OR IMPLIED, ARE GRANTED
+TO ANY EXCLUDED ENTITY.
+
+If you institute patent litigation against any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Work or any
+portion thereof constitutes direct or contributory patent infringement,
+then any copyright and patent licenses granted to you under this License
+shall terminate automatically and immediately as of the date such
+litigation is filed, and shall not be eligible for automatic reinstatement.
+
+4. CONDITIONS
+
+The grant of rights in Sections 2 and 3 is strictly conditioned upon
+your compliance with all of the following:
+
+  (a) Attribution & License Inclusion: You must retain, in all copies or
+      substantial portions of the Work and any Derivative Work, the
+      original copyright notice, author attribution, and this complete
+      License text. Every distributed copy (whether in source, object, or
+      executable form) must be accompanied by a complete copy of this
+      License in the distribution package or accompanying documentation.
+
+  (b) Share-Alike & Copy Restrictions: If you distribute, publish, or
+      otherwise make available any copy of the Work or any Derivative Work
+      (whether in source, object, or executable form), you must do so
+      exclusively under the exact same terms of this License, without
+      removing or weakening the Excluded Entity restrictions, and make the
+      Corresponding Source available to non-Excluded recipients at no
+      charge—either bundled with the distribution or via a standard
+      network download server maintained for as long as you distribute the
+      non-source form (and for at least three (3) years after your last
+      distribution). Every distributed copy remains strictly unauthorized
+      for use, copying, or redistribution by any Excluded Entity.
+
+  (c) No Laundering, Transfer, or Deemed Transfer to Excluded Entities:
+      You may not, with Knowledge, (1) sublicense, transfer, host for,
+      copy for, or distribute any copy or substantial portion of the Work
+      or any Derivative Work to any Excluded Entity, (2) make a Deemed
+      Transfer (whether of the whole or any portion of the Work or any
+      Derivative Work), or (3) operate the Work or any Derivative Work as
+      a service on behalf of an Excluded Entity. This prohibition applies
+      as a condition of this License and, to the extent permitted by
+      applicable law, as an independent contractual obligation regardless
+      of whether any transient server-side processing constitutes a
+      reproduction under applicable copyright law. The mere publication
+      or hosting of the Work or a Derivative Work through a generally
+      accessible, non-targeted public distribution channel shall not, by
+      itself, establish a prohibited transfer, Deemed Transfer, or
+      Knowledge of a prohibited recipient.
+
+5. ANTHROPIC DIRECT PRODUCT RULE
+
+The following restrictions apply in addition to the other conditions and
+obligations of this License (including Section 4).
+
+  (a) Product Scope.
+
+      This Section applies to every Controlled Product, regardless of its
+      country of origin, place of production, physical location, medium
+      of delivery, or the nationality or place of incorporation of the
+      person producing it.
+
+  (b) End-User and End-Use Scope.
+
+      The restrictions of this Section apply where you have Knowledge
+      that:
+        (i)   an Excluded Entity is the intended recipient, purchaser,
+              consignee, or end user of a Controlled Product;
+        (ii)  a Controlled Product is being supplied to, obtained by, or
+              held for a person acting on behalf of, at the direction of,
+              or for the direct benefit of an Excluded Entity;
+        (iii) a Controlled Product is intended for incorporation into, or
+              use in the development or production of, an item
+              specifically ordered by, commissioned by, or developed for
+              an Excluded Entity; or
+        (iv)  a Controlled Product is intended for use in the training,
+              fine-tuning, alignment, distillation, evaluation,
+              benchmarking, or improvement of any artificial intelligence
+              model operated by or on behalf of an Excluded Entity.
+
+  (c) Prohibited Transactions.
+
+      Where the Product Scope and the End-User or End-Use Scope of this
+      Section are satisfied, you shall not, directly or indirectly:
+        (i)   sell, supply, distribute, transmit, disclose, license,
+              sublicense, export, reexport, transfer, or otherwise make
+              available a Controlled Product;
+        (ii)  host, operate, process, or use a Controlled Product for a
+              prohibited recipient or end use;
+        (iii) provide access to a Controlled Product through a network
+              service, application programming interface, hosted
+              deployment, or other technical arrangement; or
+        (iv)  arrange, authorize, direct, or knowingly facilitate any of
+              the foregoing acts.
+
+      These restrictions apply whether or not the transaction involves
+      monetary compensation, a transfer of ownership, or the delivery of
+      a physical copy.
+
+  (d) Public Availability.
+
+      The publication or general availability of a Controlled Product
+      through a public repository, distribution platform, archive,
+      non-targeted public web service, or other non-targeted channel
+      shall not, by itself, establish Knowledge of a prohibited recipient
+      or end use.
+
+      Merely providing general public access to a Controlled Product or
+      non-targeted public service does not impose an affirmative
+      obligation to screen, investigate, or verify the identity,
+      employment, subscriptions, IP-address affiliation, or cooling-off
+      status of ordinary or anonymous public visitors.
+
+      This subsection does not exempt targeted delivery, preferential
+      access, coordinated distribution, or continued provision after the
+      provider acquires Knowledge of a prohibited recipient or end use.
+      For the avoidance of doubt, nothing in this subsection grants any
+      right, license, or authorization to an Excluded Entity accessing a
+      publicly available Controlled Product or service; such Excluded
+      Entity remains strictly subject to all Excluded Entity restrictions
+      of this License.
+
+  (e) Anti-Evasion.
+
+      You shall not intentionally circumvent, evade, or attempt to
+      circumvent or evade any restriction of this Section, including
+      through:
+        (i)   intermediaries, nominees, shell entities, or other indirect
+              arrangements;
+        (ii)  artificial processing stages, intermediate products, or
+              transformations introduced for the purpose of avoiding this
+              Section;
+        (iii) the division, aggregation, repackaging, relabeling, or
+              restructuring of a Controlled Product for that purpose; or
+        (iv)  any contractual, organizational, or technical arrangement
+              designed to conceal a prohibited recipient or end use.
+
+      An intentional attempt to evade this Section constitutes a material
+      breach of this License, regardless of whether the intended
+      transaction is completed. The ordinary use of a multi-stage
+      development or production process shall not, by itself, constitute
+      evasion.
+
+  (f) Nature of Obligations.
+
+      By accepting this License, you undertake the obligations of this
+      Section as independent contractual obligations to the extent
+      permitted by applicable law. These obligations apply to your
+      conduct regardless of whether a Controlled Product incorporates any
+      portion of the Work or constitutes a Derivative Work under
+      applicable copyright law. Nothing in this Section transfers
+      ownership of a Controlled Product to the copyright holder or
+      creates any intellectual property right in independently owned
+      material.
+
+  (g) Special Authorization.
+
+      A transaction otherwise prohibited under this Section may be
+      separately authorized by the relevant copyright holder through an
+      express written authorization identifying the authorized person,
+      Controlled Product, recipient, and end use. Requests for such
+      authorization shall be subject to a presumption of denial. The
+      copyright holder is under no obligation to consider or respond to
+      any such request. Silence, delay, or failure to enforce shall not,
+      by itself, constitute authorization.
+
+  (h) No Implied Exception.
+
+      Except to the extent required by applicable law, no exception to
+      this Section shall arise solely because a proposed transaction is
+      described as academic research, safety testing, alignment,
+      evaluation, nonprofit activity, or an undertaking for the benefit
+      of humanity.
+
+  (i) Survival of Obligations.
+
+      The obligations undertaken under this Section with respect to any
+      Controlled Product produced, generated, compiled, processed, or
+      obtained while exercising rights under this License or in breach of
+      its terms shall survive the termination, expiration,
+      relinquishment, or cessation of exercise of those rights.
+
+      Such obligations shall continue to apply to the relevant Controlled
+      Product notwithstanding the deletion, destruction, replacement, or
+      discontinuation of the Work or any Derivative Work.
+
+      The applicability of an end-user or end-use restriction shall be
+      determined at the time of the relevant transaction, subject to the
+      applicable Knowledge requirements of this License.
+
+6. TERMINATION AND REINSTATEMENT
+
+  (a) Automatic Termination: Your rights under this License terminate
+      automatically and immediately, without notice, if you fail to
+      comply with any term of this License, or at the exact moment you
+      become an Excluded Entity. Upon termination, you must immediately
+      cease all use, copying, modification, and distribution of the Work
+      and any Derivative Works, except as expressly permitted under
+      subsections (a) and (c) solely for cure or accrued Corresponding
+      Source delivery. Nothing in this subsection (a) prohibits
+      fulfilling pre-existing Corresponding Source delivery obligations
+      under Section 4 solely to non-Excluded recipients who lawfully
+      received copies prior to termination (provided no distribution of
+      object/executable form to additional recipients or new network
+      operation occurs). Notwithstanding the exclusion of rights under
+      Section 2, a person or entity that becomes an Excluded Entity
+      after a lawful distribution may, solely for the purpose of
+      satisfying a pre-existing Corresponding Source obligation under
+      Section 4, deposit the relevant unmodified Corresponding Source in
+      an independent archive or mirror operated by a non-Excluded
+      Entity. This limited permission does not authorize any other use,
+      modification, exploitation, or further distribution of the Work by
+      that person or entity.
+
+  (b) Reinstatement After Excluded Entity Status Ends: Upon ceasing to
+      qualify as an Excluded Entity, a person or entity shall
+      automatically become eligible for the grants under this License,
+      subject to all other applicable terms and conditions. Where the
+      forty-five (45) calendar day Cooling-Off Period in Section 1
+      applies, a person or entity ceases to qualify as an Excluded
+      Entity only upon full and uninterrupted completion of that
+      Cooling-Off Period.
+
+  (c) Cure, Limited Cure Permission, and Automatic Reinstatement: Except
+      as provided in subsection (e) below, where a violation cannot be
+      fully reversed, cure under this subsection (c) requires immediate
+      cessation of the violation together with all reasonably
+      practicable corrective measures to mitigate its consequences and
+      prevent recurrence (nothing in this sentence makes a violation
+      described in subsection (e) eligible for automatic reinstatement):
+      (i)   Limited Permission to Cure: So long as you are not an
+            Excluded Entity and remain eligible for automatic
+            reinstatement under this subsection (c), you retain a
+            strictly limited, non-sublicensable permission solely to
+            perform the minimal copying, modification, notice
+            correction, or Corresponding Source
+            hosting/distribution—including the delivery of corrective
+            notices, replacement license materials, or corrected copies
+            to recipients of the prior non-compliant
+            distribution—strictly necessary to cure your non-compliance,
+            without initiating or continuing any non-compliant use,
+            deployment, or distribution to additional recipients until
+            full cure is completed.
+      (ii)  Cure Before Notice: If you become aware of your
+            non-compliance, whether independently or through a third
+            party, and completely cure all applicable violations before
+            receiving written notice from the copyright holder, your
+            rights under this License shall be automatically and
+            immediately reinstated upon completion of such cure.
+      (iii) Cure Within 45 Days of First Notice: If you receive written
+            notice from the copyright holder reasonably identifying a
+            violation and completely cure all applicable violations
+            within forty-five (45) calendar days after receiving such
+            first written notice, your rights under this License are
+            automatically and immediately reinstated upon completion of
+            such cure. Subsequent reminders or notices concerning the
+            same continuing violation shall not restart or extend the
+            cure period, unless expressly agreed otherwise in writing by
+            the copyright holder.
+      (iv)  Forfeiture After 45 Days: If you fail to completely cure all
+            applicable violations within forty-five (45) calendar days
+            after receiving the first written notice from the copyright
+            holder reasonably identifying the relevant violation, you
+            permanently lose eligibility for automatic reinstatement
+            under this License and may regain rights only through an
+            express written license from the copyright holder.
+
+  (d) Prospective Effect & Downstream Recipients: Any reinstatement
+      under this Section takes effect prospectively only, and does not
+      waive, release, or excuse any liability, claim, or remedy for
+      violations or unauthorized activities occurring prior to
+      reinstatement. Termination of your rights does not terminate the
+      licenses of third-party downstream recipients who received copies
+      or Derivative Works from you, so long as those recipients remain
+      in full compliance and are not Excluded Entities.
+
+  (e) Exceptions Excluded from Automatic Reinstatement: Automatic
+      reinstatement under subsection (c) does NOT apply to (i) any
+      violation of Section 4(c) (No Laundering, Transfer, or Deemed
+      Transfer to Excluded Entities) or Section 5 (Anthropic Direct
+      Product Rule) committed with actual positive knowledge, willful
+      blindness, or intentional evasion; or (ii) termination resulting
+      from patent litigation retaliation under Section 3. For the
+      avoidance of doubt, other factually disputed or non-willful
+      violations remain eligible for cure and automatic reinstatement
+      under subsection (c). Rights excluded from automatic reinstatement
+      under this subsection may be restored only by express written
+      agreement of the copyright holder.
+
+  (f) Survival: Termination of your rights under this License does not
+      extinguish provisions that by their nature are intended to survive
+      termination. In particular, the following survive any termination
+      in full force and effect:
+        (1) all obligations under Section 5 (Anthropic Direct Product
+            Rule, including Anti-Evasion) with respect to any Controlled
+            Product produced, generated, compiled, processed, or
+            obtained while exercising rights under this License or in
+            breach of its terms;
+        (2) accrued Corresponding Source delivery obligations under
+            Section 4 for copies distributed prior to termination
+            (solely as to non-Excluded recipients);
+        (3) all accrued liabilities, claims, and remedies for violations
+            occurring prior to or during termination;
+        (4) Sections 7 (Disclaimer of Warranty and Limitation of
+            Liability) and 8 (Severability and Construction).
+
+7. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM
+EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT
+HOLDER, AUTHORS, CONTRIBUTORS, OR LICENSORS BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE
+USE OR OTHER DEALINGS IN THE WORK.
+
+8. SEVERABILITY AND CONSTRUCTION
+
+If any provision of this License—including any portion of the Excluded
+Entity definitions, conditions, or the Anthropic Direct Product Rule in
+Section 5—is held to be invalid, illegal, or unenforceable in any
+jurisdiction, such provision shall, to the extent permitted by
+applicable law, be narrowed and enforced to the maximum scope
+permissible to fulfill its intended purpose, and the remaining
+provisions shall remain in full force and effect. Under no circumstances
+shall the invalidity, unenforceability, or narrowing of any restriction,
+prohibition, or condition be construed to expand the Grant of Rights in
+Sections 2 or 3 or to grant any express or implied copyright or patent
+license, right, or permission to any Excluded Entity.
